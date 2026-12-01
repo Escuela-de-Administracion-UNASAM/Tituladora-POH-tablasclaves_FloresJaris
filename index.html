@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tituladora - POH - Tablas Claves</title>
+  <style>
+    :root {
+      --bg: #fff5f9;
+      --bg-grad: radial-gradient(circle at top right, #ffe0ec 0%, #fff6fa 45%, #fdf2f8 100%);
+      --card: #ffffff;
+      --primary: #e91e63;
+      --primary-hover: #c2185b;
+      --primary-dark: #880e4f;
+      --primary-soft: #fce4ec;
+      --primary-tint: #fff0f6;
+      --text: #25161e;
+      --muted: #6e5563;
+      --border: #f3c6d8;
+      --warn-bg: #fff8e7;
+      --warn-border: #f5c96b;
+      --warn-text: #7a4b00;
+      --info-bg: #fff0f6;
+      --info-border: #f48fb1;
+      --info-text: #880e4f;
+      --shadow-sm: 0 4px 14px rgba(136, 14, 79, 0.06);
+      --shadow-md: 0 12px 28px rgba(216, 27, 96, 0.14);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 70px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(125deg, #ec407a 0%, #c2185b 55%, #880e4f 100%);
+      color: #fff;
+      padding: 26px 30px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.94rem;
+      opacity: 0.94;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: var(--border);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .empty-gate-banner {
+      background: #fff8fb;
+      border: 1.5px dashed #e7a9c3;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+
+    .empty-gate-banner strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #fae1eb;
+    }
+
+    .card-header h2 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-count {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .mode-banner {
+      background: linear-gradient(135deg, #fff2f7, #ffe6f0);
+      border: 1.5px solid #f0b6ce;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mode-banner-info strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.96rem;
+    }
+
+    .mode-banner-info span {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #ffffff;
+      border: 1.5px solid #e7a9c3;
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-option {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-option.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(233, 30, 99, 0.25);
+    }
+
+    .combo-explanation {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-left: 4px solid var(--primary);
+      color: var(--info-text);
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .combo-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .combo-guide-item {
+      background: #fffafd;
+      border: 1px solid #f2c9da;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .combo-guide-item strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .combo-guide-item p {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px;
+    }
+
+    .vars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .auto-art-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #e7b8cb;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fffcfe;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #b48ea0;
+      font-style: italic;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.14);
+    }
+
+    .var-card-item {
+      background: #fff9fc;
+      border: 1.5px solid #f2c5d8;
+      border-radius: 13px;
+      padding: 12px;
+    }
+
+    .var-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .concept-box {
+      background: #fff9fc;
+      border: 1.5px solid #f2c5d8;
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .concept-box h3 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .turnitin-notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid #e09b16;
+      color: var(--warn-text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .dim-box {
+      background: var(--primary-tint);
+      border: 1.5px solid #f5cedd;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .dim-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .item-adder {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chips-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      min-height: 34px;
+      padding: 8px;
+      background: #ffffff;
+      border: 1px dashed #e5adc4;
+      border-radius: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+      color: var(--primary-dark);
+      border: 1px solid #f48fb1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(233, 30, 99, 0.08);
+    }
+
+    .chip-btn {
+      background: rgba(136, 14, 79, 0.12);
+      border: none;
+      color: var(--primary-dark);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s ease;
+    }
+
+    .chip-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .dim-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(233, 30, 99, 0.25);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 16px rgba(233, 30, 99, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #f5bed3;
+    }
+
+    .btn-secondary:hover {
+      background: #f8bbd0;
+    }
+
+    .btn-ghost {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid #e8b7ca;
+    }
+
+    .btn-ghost:hover {
+      background: var(--primary-tint);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      background: #ffe3ec;
+      color: #9e1934;
+      border: 1px solid #f7b8c9;
+    }
+
+    .btn-danger:hover {
+      background: #ffc9da;
+    }
+
+    .title-box {
+      background: linear-gradient(135deg, #fff0f6, #fce4ec);
+      border-left: 6px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .proposals-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .proposal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff9fc;
+      border: 1px solid #f2c9da;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    .proposal-item.selected {
+      background: #fce4ec;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .poh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .poh-panel {
+      background: #fffafd;
+      border: 1px solid #f2c9da;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .poh-panel h3 {
+      font-size: 0.96rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed #eab8cd;
+    }
+
+    .poh-panel ul {
+      padding-left: 18px;
+    }
+
+    .poh-panel li {
+      margin-bottom: 7px;
+      font-size: 0.9rem;
+    }
+
+    .pls-stage {
+      background: linear-gradient(180deg, #fff4f8 0%, #ffe6f0 100%);
+      border: 1.5px solid #f0b6ce;
+      border-radius: 16px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    .pls-notes {
+      margin-top: 12px;
+      background: var(--primary-tint);
+      border: 1px solid #f3c8d9;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid #e7bed0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    th,
+    td {
+      border: 1px solid #ebd0dc;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background: linear-gradient(180deg, #fce4ec, #f8d4e2);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    td.var-merged {
+      background: #fff6fa;
+      font-weight: 700;
+      color: var(--primary-dark);
+      min-width: 140px;
+    }
+
+    td.concept-merged {
+      background: #fffbfd;
+      vertical-align: top;
+      min-width: 220px;
+      max-width: 300px;
+      font-size: 0.84rem;
+    }
+
+    .concept-empty {
+      color: #a14d6a;
+      font-style: italic;
+    }
+
+    .ref-list {
+      padding-left: 22px;
+    }
+
+    .ref-list li {
+      margin-bottom: 9px;
+      font-size: 0.92rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .no-print,
+      .toolbar,
+      .toast {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Tituladora — POH — Tablas Claves</h1>
+        <p>Campos en blanco con ejemplos de fondo; resultados, gráfico PLS y tablas aparecen al ingresar datos.</p>
+      </div>
+      <div class="hero-badges">
+        <span class="pill" id="stat-enfoque">Bivariado</span>
+        <span class="pill" id="stat-alcance">Correlacional</span>
+        <span class="pill" id="stat-combo">Relación directa</span>
+        <span class="pill" id="stat-refs">0 referencias</span>
+      </div>
+    </header>
+
+    <div class="toolbar no-print">
+      <div class="nav-tabs">
+        <a href="#sec-datos" class="tab-btn active">Metodología y Variables</a>
+        <a href="#sec-conceptos" class="tab-btn">Conceptualización</a>
+        <a href="#sec-dims" class="tab-btn">Dimensiones e Ítems</a>
+        <a href="#sec-titulo" class="tab-btn">Título y Propuestas</a>
+        <a href="#sec-poh" class="tab-btn">POH</a>
+        <a href="#sec-pls" class="tab-btn">Gráfico PLS</a>
+        <a href="#sec-op" class="tab-btn">Operacionalización</a>
+        <a href="#sec-matriz" class="tab-btn">Matriz</a>
+        <a href="#sec-refs" class="tab-btn">Referencias</a>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="rellenarEjemplo()">✨ Rellenar ejemplo</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="limpiarTodo()">🧹 Limpiar todo</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="copiarResumen()">📋 Copiar todo</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportarWord()">📄 Exportar Word</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ PDF / Imprimir</button>
+      </div>
+    </div>
+
+    <section id="sec-datos" class="card no-print">
+      <div class="card-header">
+        <h2>1. Alcance metodológico, tipos de relación multivariada y roles [vi] · [m] · [vd]</h2>
+        <div class="badge-group">
+          <span class="badge-count" id="badge-enfoque">Bivariado</span>
+          <span class="badge-count" id="badge-alcance">Correlacional</span>
+          <span class="badge-count" id="badge-combo">Relación directa</span>
+        </div>
+      </div>
+
+      <div class="mode-banner">
+        <div class="mode-banner-info">
+          <strong>Estructura del estudio:</strong>
+          <span>Elige <b>Bivariado</b> (2 variables) o <b>Multivariado</b> (3 o más variables con botón para agregar).</span>
+        </div>
+        <div class="mode-switch" role="group" aria-label="Tipo de estudio">
+          <button type="button" id="btn-mode-bivariado" class="mode-option active" onclick="establecerEnfoque('bivariado')">
+            Bivariado (2 variables)
+          </button>
+          <button type="button" id="btn-mode-multivariado" class="mode-option" onclick="establecerEnfoque('multivariado')">
+            Multivariado (3+ variables)
+          </button>
+        </div>
+        <select id="enfoque" class="hidden" onchange="sincronizarEnfoque()">
+          <option value="bivariado" selected>bivariado</option>
+          <option value="multivariado">multivariado</option>
+        </select>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="alcance">Alcance metodológico</label>
+          <select id="alcance" onchange="cambiarAlcance()">
+            <option value="correlacional" selected>Correlacional</option>
+            <option value="explicativo">Explicativo</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="combinacion">Tipo de relación de variables</label>
+          <select id="combinacion" onchange="cambiarCombinacion()"></select>
+        </div>
+      </div>
+
+      <div id="combo-explicacion-activa" class="combo-explanation"></div>
+
+      <div class="form-group" id="add-var-toolbar">
+        <button type="button" class="btn btn-primary hidden" id="btn-agregar-variable" onclick="agregarVariableExtra()">
+          + Agregar variable (V4, V5...)
+        </button>
+      </div>
+
+      <div id="vars-container" class="vars-grid"></div>
+
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="form-group">
+          <label for="poblacion">
+            Población <span class="auto-art-tag" id="tag-art-pob">art: —</span>
+          </label>
+          <input type="text" id="poblacion" value="" placeholder="Ej. colaboradores" oninput="generarTodo()" />
+        </div>
+
+        <div class="form-group">
+          <label for="org">
+            Organización / Empresa / Rubro <span class="auto-art-tag" id="tag-art-org">art: —</span>
+          </label>
+          <input type="text" id="org" value="" placeholder="Ej. empresas comerciales del rubro retail" oninput="generarTodo()" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="lugar">Lugar</label>
+          <input type="text" id="lugar" value="" placeholder="Ej. Huaraz" oninput="generarTodo()" />
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="anio">Año</label>
+          <input type="number" id="anio" value="" placeholder="Ej. 2026" oninput="generarTodo()" />
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <label>Guía rápida: ¿A qué se refiere cada tipo de relación?</label>
+        <div id="combo-guia-cards" class="combo-guide-grid"></div>
+      </div>
+    </section>
+
+    <section id="sec-conceptos" class="card no-print">
+      <div class="card-header">
+        <h2>2. Conceptualización parafraseada y referencia por variable</h2>
+      </div>
+      <div id="concepts-container" class="grid-2"></div>
+    </section>
+
+    <section id="sec-dims" class="card no-print">
+      <div class="card-header">
+        <h2>3. Dimensiones e ítems interactivos</h2>
+        <span class="muted">Añade ítems uno a uno, reordénalos o quítalos con un clic</span>
+      </div>
+      <div id="dims-container" class="grid-2"></div>
+    </section>
+
+    <div id="sin-datos-aviso" class="empty-gate-banner">
+      <strong>Aún no se han ingresado datos</strong>
+      Completa las variables, población, contexto, conceptos o dimensiones en los apartados superiores (o usa <b>Rellenar ejemplo</b>) para que aparezcan el título, POH, gráfico PLS, tablas y referencias.
+    </div>
+
+    <div id="resultados-bloque" class="hidden">
+      <section id="sec-titulo" class="card">
+        <div class="card-header">
+          <h2>Título seleccionado y propuestas de título</h2>
+          <button type="button" class="btn btn-ghost btn-sm no-print" onclick="copiarTextoElemento('out-titulo', 'Título copiado')">Copiar título</button>
+        </div>
+        <div id="out-titulo" class="title-box"></div>
+        <div id="out-propuestas" class="proposals-list"></div>
+      </section>
+
+      <section id="sec-poh" class="card">
+        <div class="card-header">
+          <h2>POH (Problemas, Objetivos e Hipótesis)</h2>
+          <button type="button" class="btn btn-ghost btn-sm no-print" onclick="copiarTextoElemento('out-poh', 'POH copiado')">Copiar POH</button>
+        </div>
+        <div id="out-poh"></div>
+      </section>
+
+      <section id="sec-pls" class="card">
+        <div class="card-header">
+          <h2>Gráfico PLS (Constructos, dimensiones y trayectorias en rosado)</h2>
+          <div class="badge-group no-print">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="descargarSVG()">⬇️ Descargar gráfico (.svg)</button>
+          </div>
+        </div>
+        <div id="pls-diagram-wrap" class="pls-stage"></div>
+        <div id="pls-notes" class="pls-notes"></div>
+      </section>
+
+      <section id="sec-op" class="card">
+        <div class="card-header">
+          <h2>Tabla de operacionalización de variables</h2>
+        </div>
+        <div class="table-wrap">
+          <table id="out-operacionalizacion"></table>
+        </div>
+      </section>
+
+      <section id="sec-matriz" class="card">
+        <div class="card-header">
+          <h2>Matriz de consistencia</h2>
+        </div>
+        <div class="table-wrap">
+          <table id="out-matriz"></table>
+        </div>
+      </section>
+
+      <section id="sec-refs" class="card">
+        <div class="card-header">
+          <h2>Referencias bibliográficas (al final)</h2>
+          <button type="button" class="btn btn-ghost btn-sm no-print" onclick="copiarTextoElemento('out-refs', 'Referencias copiadas')">Copiar referencias</button>
+        </div>
+        <div id="out-refs"></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const COMBOS_CORRELACIONAL = [
+      {
+        value: "relacion-directa",
+        label: "Relación directa entre variables (vi ↔ vd)",
+        badge: "Relación directa",
+        explicacion: "Analiza la relación o asociación estadística entre dos variables en una misma población y contexto, sin establecer causalidad."
+      }
+    ];
+
+    const COMBOS_EXPLICATIVO = [
+      {
+        value: "efecto-directo",
+        label: "Influencia / efecto directo (vi → vd)",
+        badge: "Influencia directa",
+        explicacion: "Examina en qué medida una variable independiente o predictora (vi) influye o ejerce efecto sobre una variable dependiente o resultado (vd)."
+      }
+    ];
+
+    const COMBOS_MULTIVARIADO_CORRELACIONAL = [
+      {
+        value: "relacion-multiple",
+        label: "Relaciones múltiples entre variables (vi ↔ m ↔ vd)",
+        badge: "Relación múltiple",
+        explicacion: "Evalúa las relaciones o asociaciones conjuntas entre tres o más variables y sus dimensiones dentro de un mismo sistema de estudio."
+      },
+      {
+        value: "asociacion-con-dimensiones",
+        label: "Relación conjunta de vi y m con vd",
+        badge: "Asociación conjunta",
+        explicacion: "Analiza cómo se asocian las variables y sus dimensiones en conjunto con la variable dependiente o resultado (vd)."
+      },
+      {
+        value: "correlacion-bloques",
+        label: "Relaciones simultáneas entre múltiples [vi] y [vd]",
+        badge: "Relación por bloques",
+        explicacion: "Analiza de manera simultánea las correlaciones entre varias variables independientes [vi] y varias variables dependientes [vd]."
+      }
+    ];
+
+    const COMBOS_MULTIVARIADO_EXPLICATIVO = [
+      {
+        value: "mediacion",
+        label: "Mediación simple con [m] entre [vi] y [vd]",
+        badge: "Mediación [m]",
+        explicacion: "Analiza el efecto mediador de [m] en la relación o influencia entre [vi] y [vd], evaluando rutas indirectas y directas."
+      },
+      {
+        value: "mediacion-multiple",
+        label: "Mediación múltiple / en cadena ([vi] → [m] → [vd])",
+        badge: "Mediación múltiple",
+        explicacion: "Evalúa cómo una o más variables mediadoras [m] transmiten o canalizan el efecto de [vi] sobre [vd] en un modelo estructural."
+      },
+      {
+        value: "moderacion",
+        label: "Moderación con [m] sobre [vi] → [vd]",
+        badge: "Moderación [m]",
+        explicacion: "Determina cómo una variable moderadora [m] condiciona o altera la fuerza o dirección del efecto entre [vi] y [vd]."
+      },
+      {
+        value: "mediacion-moderada",
+        label: "Mediación moderada con [m] entre [vi] y [vd]",
+        badge: "Mediación moderada",
+        explicacion: "Examina cómo la variable [m] condiciona el efecto mediador o indirecto entre [vi] y [vd] según niveles o intensidades."
+      },
+      {
+        value: "multiples-vi",
+        label: "Múltiples variables independientes ([vi] → [vd])",
+        badge: "Múltiples [vi]",
+        explicacion: "Evalúa el efecto conjunto y relativo de dos o más variables independientes [vi] sobre una variable dependiente [vd]."
+      },
+      {
+        value: "multiples-vd",
+        label: "Múltiples variables dependientes ([vi] → [vd])",
+        badge: "Múltiples [vd]",
+        explicacion: "Analiza cómo las variables predictoras inciden simultáneamente sobre dos o más variables dependientes o resultados [vd]."
+      }
+    ];
+
+    const EJEMPLOS_PLACEHOLDER = [
+      {
+        rol: "vi",
+        nombrePlaceholder: "Ej. Gestión del talento humano",
+        citaPlaceholder: "Ej. Según Chiavenato (2020), gestionar el talento humano consiste en atraer, capacitar y motivar al personal para alinear su aporte con los objetivos organizacionales.",
+        refPlaceholder: "Ej. Chiavenato, I. (2020). Gestión del talento humano (5.ª ed.). McGraw-Hill.",
+        dimPlaceholder: "Ej. Capacitación y desarrollo",
+        itemPlaceholder: "Ej. Plan anual de capacitación",
+        sampleNombre: "Gestión del talento humano",
+        sampleCita: "Según Chiavenato (2020), gestionar el talento humano consiste en atraer, capacitar y motivar al personal para alinear su aporte con los objetivos organizacionales.",
+        sampleRef: "Chiavenato, I. (2020). Gestión del talento humano (5.ª ed.). McGraw-Hill.",
+        sampleDims: [
+          { dim: "Capacitación y desarrollo", items: ["Plan anual de capacitación", "Talleres prácticos"] },
+          { dim: "Compensación y motivación", items: ["Reconocimiento por metas", "Incentivos salariales"] }
+        ]
+      },
+      {
+        rol: "vd",
+        nombrePlaceholder: "Ej. Desempeño laboral",
+        citaPlaceholder: "Ej. Para Robbins y Judge (2017), el desempeño laboral expresa el grado en que los colaboradores cumplen sus funciones y alcanzan los resultados esperados.",
+        refPlaceholder: "Ej. Robbins, S. P., & Judge, T. A. (2017). Comportamiento organizacional (17.ª ed.). Pearson.",
+        dimPlaceholder: "Ej. Productividad y cumplimiento",
+        itemPlaceholder: "Ej. Cumplimiento de objetivos",
+        sampleNombre: "Desempeño laboral",
+        sampleCita: "Para Robbins y Judge (2017), el desempeño laboral expresa el grado en que los colaboradores cumplen sus funciones y alcanzan los resultados esperados.",
+        sampleRef: "Robbins, S. P., & Judge, T. A. (2017). Comportamiento organizacional (17.ª ed.). Pearson.",
+        sampleDims: [
+          { dim: "Productividad y cumplimiento", items: ["Cumplimiento de objetivos", "Calidad del trabajo"] },
+          { dim: "Compromiso y puntualidad", items: ["Asistencia y puntualidad", "Proactividad en equipo"] }
+        ]
+      },
+      {
+        rol: "m",
+        nombrePlaceholder: "Ej. Satisfacción laboral",
+        citaPlaceholder: "Ej. Spector (2012) señala que la satisfacción laboral refleja cómo sienten y valoran los trabajadores su labor y su entorno cotidiano.",
+        refPlaceholder: "Ej. Spector, P. E. (2012). Job satisfaction: Application, assessment, causes, and consequences. SAGE.",
+        dimPlaceholder: "Ej. Condiciones y ambiente",
+        itemPlaceholder: "Ej. Comodidad en el puesto",
+        sampleNombre: "Satisfacción laboral",
+        sampleCita: "Spector (2012) señala que la satisfacción laboral refleja cómo sienten y valoran los trabajadores su labor y su entorno cotidiano.",
+        sampleRef: "Spector, P. E. (2012). Job satisfaction: Application, assessment, causes, and consequences. SAGE.",
+        sampleDims: [
+          { dim: "Condiciones y ambiente", items: ["Comodidad en el puesto", "Apoyo de jefatura"] }
+        ]
+      }
+    ];
+
+    function crearVariableVacia(idx) {
+      const refEj = EJEMPLOS_PLACEHOLDER[idx] || EJEMPLOS_PLACEHOLDER[0];
+      return {
+        id: `v${idx + 1}`,
+        rol: idx === 0 ? "vi" : idx === 1 ? "vd" : "m",
+        nombre: "",
+        cita: "",
+        ref: "",
+        nombrePlaceholder: idx < 3 ? refEj.nombrePlaceholder : `Ej. Variable ${idx + 1}`,
+        citaPlaceholder: idx < 3 ? refEj.citaPlaceholder : `Ej. Según Autor (Año), la variable ${idx + 1} se entiende como...`,
+        refPlaceholder: idx < 3 ? refEj.refPlaceholder : `Ej. Autor, A. (Año). Título de la obra. Editorial.`,
+        dimPlaceholder: idx < 3 ? refEj.dimPlaceholder : `Ej. Dimensión 1 de V${idx + 1}`,
+        itemPlaceholder: idx < 3 ? refEj.itemPlaceholder : `Ej. Indicador 1 de V${idx + 1}`,
+        dims: [
+          { dim: "", items: [] }
+        ]
+      };
+    }
+
+    const appData = {
+      selectedProposalIdx: 0,
+      variables: [
+        crearVariableVacia(0),
+        crearVariableVacia(1),
+        crearVariableVacia(2)
+      ]
+    };
+
+    function esMultivariado() {
+      return document.getElementById("enfoque").value === "multivariado";
+    }
+
+    function esExplicativo() {
+      return document.getElementById("alcance").value === "explicativo";
+    }
+
+    function obtenerVariablesActivas() {
+      return esMultivariado() ? appData.variables : appData.variables.slice(0, 2);
+    }
+
+    function tieneDatosIngresados() {
+      const pob = document.getElementById("poblacion").value.trim();
+      const org = document.getElementById("org").value.trim();
+      const lugar = document.getElementById("lugar").value.trim();
+      const anio = document.getElementById("anio").value.trim();
+      if (pob || org || lugar || anio) return true;
+
+      return obtenerVariablesActivas().some(
+        (v) =>
+          v.nombre.trim() ||
+          v.cita.trim() ||
+          v.ref.trim() ||
+          v.dims.some((d) => d.dim.trim() || d.items.length > 0)
+      );
+    }
+
+    function obtenerOpcionesCombo() {
+      const multi = esMultivariado();
+      const exp = esExplicativo();
+      if (!multi) {
+        return exp ? COMBOS_EXPLICATIVO : COMBOS_CORRELACIONAL;
+      }
+      return exp ? COMBOS_MULTIVARIADO_EXPLICATIVO : COMBOS_MULTIVARIADO_CORRELACIONAL;
+    }
+
+    function establecerEnfoque(modo) {
+      document.getElementById("enfoque").value = modo;
+      sincronizarEnfoque();
+    }
+
+    function cambiarAlcance() {
+      appData.selectedProposalIdx = 0;
+      poblarCombos();
+      generarTodo();
+    }
+
+    function poblarCombos(preferido = null) {
+      const opciones = obtenerOpcionesCombo();
+      const select = document.getElementById("combinacion");
+      const actual = preferido || select.value;
+
+      select.innerHTML = opciones
+        .map((op) => `<option value="${op.value}">${escapeHtml(op.label)}</option>`)
+        .join("");
+
+      if (opciones.some((o) => o.value === actual)) {
+        select.value = actual;
+      } else {
+        select.value = opciones[0].value;
+      }
+
+      document.getElementById("combo-guia-cards").innerHTML = opciones
+        .map(
+          (op) => `
+          <div class="combo-guide-item">
+            <strong>${escapeHtml(op.label)}</strong>
+            <p>${escapeHtml(op.explicacion)}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      actualizarExplicacionCombo();
+    }
+
+    function actualizarExplicacionCombo() {
+      const opciones = obtenerOpcionesCombo();
+      const val = document.getElementById("combinacion").value;
+      const encontrada = opciones.find((o) => o.value === val) || opciones[0];
+
+      document.getElementById("combo-explicacion-activa").innerHTML = `
+        <strong>¿A qué se refiere esta relación (${escapeHtml(encontrada.badge)})?</strong> ${escapeHtml(encontrada.explicacion)}
+      `;
+      document.getElementById("badge-combo").textContent = encontrada.badge;
+      document.getElementById("stat-combo").textContent = encontrada.badge;
+    }
+
+    function cambiarCombinacion() {
+      appData.selectedProposalIdx = 0;
+      actualizarExplicacionCombo();
+      renderVariablesInputs();
+      generarTodo();
+    }
+
+    function sincronizarEnfoque() {
+      const multi = esMultivariado();
+      if (multi && appData.variables.length < 3) {
+        agregarVariableExtra(true);
+      }
+
+      document.getElementById("btn-mode-bivariado").classList.toggle("active", !multi);
+      document.getElementById("btn-mode-multivariado").classList.toggle("active", multi);
+      document.getElementById("btn-agregar-variable").classList.toggle("hidden", !multi);
+
+      appData.selectedProposalIdx = 0;
+      poblarCombos();
+      renderTodoEditor();
+    }
+
+    function rellenarEjemplo() {
+      appData.variables = EJEMPLOS_PLACEHOLDER.map((ej, idx) => ({
+        ...crearVariableVacia(idx),
+        rol: ej.rol,
+        nombre: ej.sampleNombre,
+        cita: ej.sampleCita,
+        ref: ej.sampleRef,
+        dims: ej.sampleDims.map((d) => ({ dim: d.dim, items: [...d.items] }))
+      }));
+      document.getElementById("poblacion").value = "colaboradores";
+      document.getElementById("org").value = "empresas comerciales del rubro retail";
+      document.getElementById("lugar").value = "Huaraz";
+      document.getElementById("anio").value = "2026";
+      renderTodoEditor();
+      mostrarToast("Ejemplo rellenado en los campos.");
+    }
+
+    function limpiarTodo() {
+      appData.selectedProposalIdx = 0;
+      appData.variables = [
+        crearVariableVacia(0),
+        crearVariableVacia(1),
+        crearVariableVacia(2)
+      ];
+      document.getElementById("poblacion").value = "";
+      document.getElementById("org").value = "";
+      document.getElementById("lugar").value = "";
+      document.getElementById("anio").value = "";
+      renderTodoEditor();
+      mostrarToast("Todos los campos quedaron en blanco.");
+    }
+
+    function agregarVariableExtra(silencioso = false) {
+      const idx = appData.variables.length;
+      appData.variables.push(crearVariableVacia(idx));
+      if (!silencioso) {
+        mostrarToast(`Variable ${idx + 1} agregada en blanco.`);
+      }
+      renderTodoEditor();
+    }
+
+    function eliminarVariable(vIdx) {
+      const multi = esMultivariado();
+      if (multi && appData.variables.length <= 3) {
+        mostrarToast("En modo multivariado se requieren al menos 3 variables.");
+        return;
+      }
+      if (!multi && appData.variables.length <= 2) {
+        mostrarToast("En modo bivariado se requieren 2 variables.");
+        return;
+      }
+      appData.variables.splice(vIdx, 1);
+      renderTodoEditor();
+      mostrarToast("Variable eliminada.");
+    }
+
+    function mostrarToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(mostrarToast._timer);
+      mostrarToast._timer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function lowerFirst(str) {
+      if (!str) return "";
+      return str.charAt(0).toLowerCase() + str.slice(1);
+    }
+
+    function capitalizeFirst(str) {
+      if (!str) return "";
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function renderTodoEditor() {
+      renderVariablesInputs();
+      renderConceptosInputs();
+      renderDimensionesBuilders();
+      generarTodo();
+    }
+
+    function renderVariablesInputs() {
+      const activas = obtenerVariablesActivas();
+      const multi = esMultivariado();
+      const container = document.getElementById("vars-container");
+
+      container.innerHTML = activas
+        .map((v, idx) => {
+          const puedeEliminar = multi && appData.variables.length > 3 && idx >= 3;
+          const artAuto = detectarArticulo(v.nombre) || "—";
+          const rolActual = v.rol || (idx === 0 ? "vi" : idx === 1 ? "vd" : "m");
+
+          return `
+            <div class="var-card-item">
+              <div class="var-card-top">
+                <label style="margin:0;">Variable ${idx + 1} <span class="auto-art-tag">art: ${escapeHtml(artAuto)}</span></label>
+                ${
+                  puedeEliminar
+                    ? `<button type="button" class="btn btn-danger btn-sm" onclick="eliminarVariable(${idx})">Quitar V${idx + 1}</button>`
+                    : ""
+                }
+              </div>
+              <div class="grid-2" style="grid-template-columns: 1fr 125px; gap: 8px;">
+                <input
+                  type="text"
+                  value="${escapeAttr(v.nombre)}"
+                  placeholder="${escapeAttr(v.nombrePlaceholder || `Ej. Variable ${idx + 1}`)}"
+                  oninput="appData.variables[${idx}].nombre = this.value; generarTodo();"
+                />
+                <select onchange="appData.variables[${idx}].rol = this.value; generarTodo();" title="Rol de variable">
+                  <option value="vi" ${rolActual === "vi" ? "selected" : ""}>[vi] Independiente</option>
+                  <option value="m" ${rolActual === "m" ? "selected" : ""}>[m] Mediadora</option>
+                  <option value="vd" ${rolActual === "vd" ? "selected" : ""}>[vd] Dependiente</option>
+                </select>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.getElementById("badge-enfoque").textContent = multi
+        ? `Multivariado (${activas.length} vars)`
+        : "Bivariado (2 vars)";
+      document.getElementById("stat-enfoque").textContent = multi
+        ? `Multivariado (${activas.length} vars)`
+        : "Bivariado (2 vars)";
+    }
+
+    function renderConceptosInputs() {
+      const activas = obtenerVariablesActivas();
+      const container = document.getElementById("concepts-container");
+      container.className = activas.length >= 3 ? "vars-grid" : "grid-2";
+
+      container.innerHTML = activas
+        .map(
+          (v, idx) => `
+          <div class="concept-box">
+            <h3>Variable ${idx + 1} [${escapeHtml((v.rol || "v").toUpperCase())}]: ${escapeHtml(v.nombre.trim() || "Sin nombre")}</h3>
+            <div class="turnitin-notice">
+              <strong>Instrucción anti-Turnitin (Paráfrasis):</strong> Redacta el concepto con tus propias palabras (cambia estructura sintáctica y sinónimos técnicos sin alterar la idea del autor). Evita copiar fragmentos literales para reducir coincidencias en Turnitin.
+            </div>
+            <div class="form-group">
+              <label>Cita parafraseada del concepto</label>
+              <textarea
+                placeholder="${escapeAttr(v.citaPlaceholder || "Ej. Según Autor (Año), el constructo se refiere a...")}"
+                oninput="appData.variables[${idx}].cita = this.value; generarTodo();"
+              >${escapeHtml(v.cita)}</textarea>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Referencia completa de la fuente</label>
+              <input
+                type="text"
+                value="${escapeAttr(v.ref)}"
+                placeholder="${escapeAttr(v.refPlaceholder || "Ej. Autor, A. (Año). Título del libro o artículo. Editorial.")}"
+                oninput="appData.variables[${idx}].ref = this.value; generarTodo();"
+              />
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderDimensionesBuilders() {
+      const activas = obtenerVariablesActivas();
+      const container = document.getElementById("dims-container");
+      container.className = activas.length >= 3 ? "vars-grid" : "grid-2";
+
+      container.innerHTML = activas
+        .map((v, vIdx) => {
+          const dimsHtml = v.dims
+            .map((dObj, dIdx) => {
+              const chipsHtml = dObj.items.length
+                ? dObj.items
+                    .map(
+                      (item, iIdx) => `
+                    <span class="chip">
+                      <span>${escapeHtml(item)}</span>
+                      <button type="button" class="chip-btn" title="Subir" onclick="moverItem(${vIdx}, ${dIdx}, ${iIdx}, -1)">↑</button>
+                      <button type="button" class="chip-btn" title="Bajar" onclick="moverItem(${vIdx}, ${dIdx}, ${iIdx}, 1)">↓</button>
+                      <button type="button" class="chip-btn" title="Quitar" onclick="quitarItem(${vIdx}, ${dIdx}, ${iIdx})">×</button>
+                    </span>
+                  `
+                    )
+                    .join("")
+                : `<span class="muted">Sin ítems agregados aún. Escribe uno abajo y presiona Enter o "+ Ítem".</span>`;
+
+              return `
+                <div class="dim-box">
+                  <div class="dim-top">
+                    <input
+                      type="text"
+                      placeholder="${escapeAttr(v.dimPlaceholder || "Ej. Dimensión 1")}"
+                      value="${escapeAttr(dObj.dim)}"
+                      oninput="appData.variables[${vIdx}].dims[${dIdx}].dim = this.value; generarTodo();"
+                    />
+                    <button type="button" class="btn btn-danger btn-sm" onclick="eliminarDimension(${vIdx}, ${dIdx})">Eliminar</button>
+                  </div>
+
+                  <div class="item-adder">
+                    <input
+                      type="text"
+                      id="input-item-${vIdx}-${dIdx}"
+                      placeholder="${escapeAttr(v.itemPlaceholder || "Ej. Indicador o ítem")}"
+                      onkeydown="if(event.key==='Enter'){event.preventDefault(); agregarItemDesdeInput(${vIdx}, ${dIdx});}"
+                    />
+                    <button type="button" class="btn btn-primary btn-sm" onclick="agregarItemDesdeInput(${vIdx}, ${dIdx})">+ Ítem</button>
+                  </div>
+
+                  <div class="chips-area">${chipsHtml}</div>
+
+                  <div class="dim-footer">
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="agregarPlantillaItems(${vIdx}, ${dIdx})">+ 3 ítems Likert</button>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="limpiarItemsDim(${vIdx}, ${dIdx})">Limpiar ítems</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          return `
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <label style="margin:0;">[${escapeHtml((v.rol || "v").toUpperCase())}] ${escapeHtml(v.nombre.trim() || "Variable")} — Dimensiones</label>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="agregarDimension(${vIdx})">+ Nueva dimensión</button>
+              </div>
+              ${dimsHtml}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function agregarDimension(vIdx) {
+      appData.variables[vIdx].dims.push({
+        dim: "",
+        items: []
+      });
+      renderTodoEditor();
+    }
+
+    function eliminarDimension(vIdx, dIdx) {
+      if (appData.variables[vIdx].dims.length <= 1) {
+        mostrarToast("Debe quedar al menos una dimensión en la variable.");
+        return;
+      }
+      appData.variables[vIdx].dims.splice(dIdx, 1);
+      renderTodoEditor();
+    }
+
+    function agregarItemDesdeInput(vIdx, dIdx) {
+      const input = document.getElementById(`input-item-${vIdx}-${dIdx}`);
+      const val = input.value.trim();
+      if (!val) return;
+      appData.variables[vIdx].dims[dIdx].items.push(val);
+      input.value = "";
+      renderTodoEditor();
+      const nextInput = document.getElementById(`input-item-${vIdx}-${dIdx}`);
+      if (nextInput) nextInput.focus();
+    }
+
+    function quitarItem(vIdx, dIdx, iIdx) {
+      appData.variables[vIdx].dims[dIdx].items.splice(iIdx, 1);
+      renderTodoEditor();
+    }
+
+    function moverItem(vIdx, dIdx, iIdx, delta) {
+      const arr = appData.variables[vIdx].dims[dIdx].items;
+      const target = iIdx + delta;
+      if (target < 0 || target >= arr.length) return;
+      const [moved] = arr.splice(iIdx, 1);
+      arr.splice(target, 0, moved);
+      renderTodoEditor();
+    }
+
+    function agregarPlantillaItems(vIdx, dIdx) {
+      const baseDim = appData.variables[vIdx].dims[dIdx].dim.trim() || "la dimensión";
+      appData.variables[vIdx].dims[dIdx].items.push(
+        `Pertinencia de ${lowerFirst(baseDim)}`,
+        `Frecuencia aplicada en ${lowerFirst(baseDim)}`,
+        `Percepción sobre ${lowerFirst(baseDim)}`
+      );
+      renderTodoEditor();
+      mostrarToast("3 ítems agregados.");
+    }
+
+    function limpiarItemsDim(vIdx, dIdx) {
+      appData.variables[vIdx].dims[dIdx].items = [];
+      renderTodoEditor();
+    }
+
+    function obtenerReferenciasUnicas() {
+      const activas = obtenerVariablesActivas();
+      const lista = activas.map((v) => v.ref.trim()).filter(Boolean);
+      const unicas = [...new Set(lista)];
+      unicas.sort((a, b) => a.localeCompare(b, "es", { sensitivity: "base" }));
+      return unicas;
+    }
+
+    function actualizarContadores() {
+      const refs = obtenerReferenciasUnicas().length;
+      const exp = esExplicativo();
+      document.getElementById("stat-alcance").textContent = exp ? "Explicativo" : "Correlacional";
+      document.getElementById("badge-alcance").textContent = exp ? "Explicativo" : "Correlacional";
+      document.getElementById("stat-refs").textContent = `${refs} ${refs === 1 ? "referencia" : "referencias"}`;
+    }
+
+    function detectarArticulo(texto) {
+      const limpio = texto.trim();
+      if (!limpio) return "";
+      const yaTieneArt = limpio.match(/^(el|la|los|las)\s+/i);
+      if (yaTieneArt) return yaTieneArt[1].toLowerCase();
+
+      const nucleoFrase = limpio.split(/\s+(?:de|del|en|para|por|con|sobre|hacia)\s+/i)[0].trim();
+      const palabras = nucleoFrase.split(/\s+/);
+      const primera = palabras[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const primeraOriginal = palabras[0].toLowerCase();
+
+      const femeninasExcepcion = [
+        "gestion", "motivacion", "satisfaccion", "calidad", "productividad", "rentabilidad",
+        "competitividad", "innovacion", "comunicacion", "planificacion", "organizacion",
+        "direccion", "ejecucion", "evaluacion", "capacitacion", "rotacion", "retencion",
+        "fidelizacion", "percepcion", "imagen", "cultura", "actitud", "aptitud",
+        "salud", "seguridad", "higiene", "estrategia", "estructura", "eficiencia",
+        "eficacia", "efectividad", "inversion", "liquidez", "solvencia", "morosidad",
+        "cartera", "banca", "empresa", "mype", "pyme", "entidad", "institucion",
+        "municipalidad", "universidad", "facultad", "escuela", "tienda", "clinica",
+        "poblacion", "muestra", "demanda", "oferta", "venta", "compra", "logistica",
+        "cadena", "distribucion", "atencion", "experiencia", "lealtad", "marca", "educacion"
+      ];
+
+      const masculinasExcepcion = [
+        "clima", "sistema", "problema", "tema", "programa", "esquema", "dilema",
+        "analisis", "diagnostico", "proceso", "desempeno", "rendimiento", "liderazgo",
+        "compromiso", "estres", "burnout", "marketing", "merchandising",
+        "ecommerce", "servicio", "producto", "precio", "valor", "capital", "credito",
+        "financiamiento", "presupuesto", "control", "riesgo", "impacto", "nivel",
+        "grado", "indice", "flujo", "inventario", "almacen", "abastecimiento",
+        "talento", "personal", "colaborador", "trabajador", "cliente", "consumidor",
+        "usuario", "estudiante", "docente", "rubro", "sector", "mercado", "comercio",
+        "negocio", "banco", "hospital", "colegio", "hotel", "restaurante", "ahorro"
+      ];
+
+      const esPlural = /(s|es)$/i.test(primera) && !/(is|sis|tesis|crisis|analisis|estres)$/i.test(primera);
+
+      if (esPlural) {
+        const singularAprox = primera.replace(/es$/, "").replace(/s$/, "");
+        if (
+          femeninasExcepcion.some((w) => primera.startsWith(w)) ||
+          /(as|iones|dades|tades|tud|umbres|ezas|ancias|encias)$/i.test(primera) ||
+          singularAprox.endsWith("a")
+        ) {
+          return "las";
+        }
+        return "los";
+      }
+
+      if (/^(area|agua|aula|alma|arma|hacha)$/i.test(primera)) return "el";
+      if (femeninasExcepcion.includes(primera)) return "la";
+      if (masculinasExcepcion.includes(primera)) return "el";
+
+      if (/(cion|sion|xion|dad|tad|tud|umbre|ie|nza|cia|sia|gia|tia|ura|eza|idad)$/i.test(primera)) {
+        return "la";
+      }
+      if (primera.endsWith("a") && !/(ma|pa|ta|ista)$/i.test(primera)) return "la";
+      if (primeraOriginal.endsWith("ista")) return "el";
+
+      return "el";
+    }
+
+    function sinArticuloInicial(texto) {
+      return texto.trim().replace(/^(el|la|los|las)\s+/i, "").trim();
+    }
+
+    function conArticulo(texto, capitalizarInicio = false) {
+      const limpio = texto.trim();
+      if (!limpio) return "";
+      const art = detectarArticulo(limpio);
+      const base = lowerFirst(sinArticuloInicial(limpio));
+      const frase = art ? `${art} ${base}` : base;
+      return capitalizarInicio ? capitalizeFirst(frase) : frase;
+    }
+
+    function prepConSintagma(prep, texto) {
+      const limpio = texto.trim();
+      if (!limpio) return "";
+      const art = detectarArticulo(limpio);
+      const base = lowerFirst(sinArticuloInicial(limpio));
+
+      if (prep === "de") {
+        if (art === "el") return `del ${base}`;
+        if (art) return `de ${art} ${base}`;
+        return `de ${base}`;
+      }
+      if (prep === "a") {
+        if (art === "el") return `al ${base}`;
+        if (art) return `a ${art} ${base}`;
+        return `a ${base}`;
+      }
+      return art ? `${prep} ${art} ${base}` : `${prep} ${base}`;
+    }
+
+    function unirListaConY(elementos) {
+      const limpios = elementos.filter(Boolean);
+      if (!limpios.length) return "";
+      if (limpios.length === 1) return limpios[0];
+      if (limpios.length === 2) return `${limpios[0]} y ${limpios[1]}`;
+      return `${limpios.slice(0, -1).join(", ")} y ${limpios[limpios.length - 1]}`;
+    }
+
+    function construirContexto(pobRaw, orgRaw, lugar, anio) {
+      const partes = [];
+      if (pobRaw) {
+        const pobMin = conArticulo(pobRaw, false);
+        const deOrg = orgRaw ? ` ${prepConSintagma("de", orgRaw)}` : "";
+        partes.push(`en ${pobMin}${deOrg}`);
+      } else if (orgRaw) {
+        partes.push(`en ${conArticulo(orgRaw, false)}`);
+      }
+      if (lugar) partes.push(lugar);
+      if (anio) partes.push(anio);
+      return partes.length ? `, ${partes.join(", ")}` : "";
+    }
+
+    function construirFilasOperacionalizacion(variableObj) {
+      const nombreVar = capitalizeFirst(variableObj.nombre.trim() || "—");
+      const validas = variableObj.dims.filter((d) => d.dim.trim().length > 0 || d.items.length > 0);
+      const filas = validas.length ? validas : [{ dim: "—", items: [] }];
+
+      const cita = variableObj.cita.trim();
+      const conceptoHtml = cita
+        ? escapeHtml(cita)
+        : `<span class="concept-empty">Pendiente de redactar cita parafraseada.</span>`;
+
+      return filas
+        .map((d, idx) => {
+          const dimText = d.dim.trim() || "—";
+          const itemsText = d.items.length ? d.items.join("; ") : "—";
+          const celdaVar =
+            idx === 0
+              ? `<td class="var-merged" rowspan="${filas.length}">${escapeHtml(nombreVar)}</td>`
+              : "";
+          const celdaConcepto =
+            idx === 0
+              ? `<td class="concept-merged" rowspan="${filas.length}">${conceptoHtml}</td>`
+              : "";
+          return `
+            <tr>
+              ${celdaVar}
+              ${celdaConcepto}
+              <td>${escapeHtml(dimText)}</td>
+              <td>${escapeHtml(itemsText)}</td>
+              <td>Ordinal (Likert)</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function generarGraficoPLS(activas, combo, exp, contextoTexto) {
+      const wrap = document.getElementById("pls-diagram-wrap");
+      const notes = document.getElementById("pls-notes");
+
+      const nVars = activas.length;
+      const maxDims = Math.max(1, ...activas.map((v) => v.dims.length));
+      const width = Math.max(980, nVars * 300 + 100);
+      const height = 270 + maxDims * 34;
+
+      const colSpacing = (width - 120) / nVars;
+      const circleR = 34;
+      const circleY = 92;
+
+      const subContexto = contextoTexto ? contextoTexto.replace(/^,\s*/, "") : "Modelo en construcción";
+
+      let svgElements = `
+        <rect x="0" y="0" width="${width}" height="${height}" rx="16" fill="url(#bgPink)" />
+        <text x="24" y="28" font-size="13" font-weight="800" fill="#880e4f">Diagrama PLS-SEM (Constructos, Dimensiones y Trayectorias) · ${escapeHtml(subContexto)}</text>
+      `;
+
+      const nodes = [];
+
+      activas.forEach((v, idx) => {
+        const cx = 60 + idx * colSpacing + colSpacing / 2;
+        const dimsList = v.dims.length ? v.dims : [{ dim: "", items: [] }];
+        const rolTag = (v.rol || (idx === 0 ? "vi" : idx === 1 ? "vd" : "m")).toUpperCase();
+        const varLabel = v.nombre.trim() || `Variable ${idx + 1}`;
+
+        nodes.push({ cx, cy: circleY, r: circleR, label: varLabel, rol: rolTag });
+
+        const barW = Math.min(210, colSpacing - 36);
+        const barX = cx - barW / 2;
+
+        dimsList.forEach((d, dIdx) => {
+          const barY = circleY + circleR + 36 + dIdx * 32;
+          const barMidY = barY + 11;
+          const rawDim = d.dim.trim() || `Dimensión ${dIdx + 1}`;
+          const dLabel = rawDim.length > 26 ? rawDim.slice(0, 24) + "…" : rawDim;
+
+          svgElements += `
+            <line x1="${cx}" y1="${circleY + circleR}" x2="${cx}" y2="${barY}" stroke="#ad1457" stroke-width="1.6" marker-end="url(#arrowMini)" />
+            <rect x="${barX}" y="${barY}" width="${barW}" height="22" rx="5" fill="#ffffff" stroke="#ec407a" stroke-width="1.5" filter="url(#softShadow)" />
+            <text x="${barX + 9}" y="${barMidY + 4}" font-size="10.5" font-weight="600" fill="#25161e">${escapeHtml(dLabel)}</text>
+          `;
+        });
+
+        const fillCircle = rolTag === "VD" ? "url(#circleDarkPink)" : "url(#circlePink)";
+        const shortName = varLabel.length > 18 ? varLabel.slice(0, 16) + "…" : varLabel;
+
+        svgElements += `
+          <text x="${cx}" y="${circleY - circleR - 10}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#880e4f">${escapeHtml(shortName)} [${rolTag}]</text>
+          <circle cx="${cx}" cy="${circleY}" r="${circleR}" fill="${fillCircle}" stroke="#880e4f" stroke-width="2.4" filter="url(#softShadow)" />
+          <text x="${cx}" y="${circleY + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${rolTag}</text>
+        `;
+      });
+
+      if (nodes.length >= 2) {
+        const n1 = nodes[0];
+        const n2 = nodes[1];
+
+        if (!exp || combo === "relacion-multiple" || combo === "asociacion-con-dimensiones" || combo === "correlacion-bloques") {
+          for (let i = 0; i < nodes.length - 1; i++) {
+            const a = nodes[i];
+            const b = nodes[i + 1];
+            svgElements += `
+              <line x1="${a.cx + a.r + 3}" y1="${a.cy}" x2="${b.cx - b.r - 3}" y2="${b.cy}" stroke="#880e4f" stroke-width="2.4" marker-start="url(#arrowStructStart)" marker-end="url(#arrowStructEnd)" />
+              <text x="${(a.cx + b.cx) / 2}" y="${a.cy - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="#880e4f">Relación</text>
+            `;
+          }
+        } else if ((combo === "mediacion" || combo === "mediacion-multiple" || combo === "mediacion-moderada") && nodes.length >= 3) {
+          const n3 = nodes[2];
+          svgElements += `
+            <path d="M ${n1.cx} ${n1.cy - n1.r - 22} Q ${(n1.cx + n3.cx) / 2} 44 ${n3.cx - n3.r - 2} ${n3.cy - 6}" fill="none" stroke="#c2185b" stroke-width="2.3" marker-end="url(#arrowStructEnd)" />
+            <text x="${(n1.cx + n3.cx) / 2}" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#880e4f">a ([vi] → [m])</text>
+          `;
+          svgElements += `
+            <path d="M ${n3.cx + n3.r + 2} ${n3.cy - 6} Q ${(n3.cx + n2.cx) / 2} 44 ${n2.cx} ${n2.cy - n2.r - 22}" fill="none" stroke="#c2185b" stroke-width="2.3" marker-end="url(#arrowStructEnd)" />
+            <text x="${(n3.cx + n2.cx) / 2}" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#880e4f">b ([m] → [vd])</text>
+          `;
+          svgElements += `
+            <line x1="${n1.cx + n1.r + 3}" y1="${n1.cy}" x2="${n2.cx - n2.r - 3}" y2="${n2.cy}" stroke="#ad1457" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arrowStructEnd)" />
+            <text x="${(n1.cx + n2.cx) / 2}" y="${n1.cy - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="#880e4f">c' (directo)</text>
+          `;
+        } else if (combo === "moderacion" && nodes.length >= 3) {
+          const n3 = nodes[2];
+          const midX = (n1.cx + n2.cx) / 2;
+          svgElements += `
+            <line x1="${n1.cx + n1.r + 3}" y1="${n1.cy}" x2="${n2.cx - n2.r - 3}" y2="${n2.cy}" stroke="#880e4f" stroke-width="2.4" marker-end="url(#arrowStructEnd)" />
+            <line x1="${n3.cx}" y1="${n3.cy + n3.r + 2}" x2="${midX}" y2="${n1.cy - 3}" stroke="#ad1457" stroke-width="2.2" marker-end="url(#arrowStructEnd)" />
+            <text x="${midX}" y="${n1.cy - 12}" text-anchor="middle" font-size="11" font-weight="800" fill="#880e4f">Moderación [m]</text>
+          `;
+        } else if (combo === "multiples-vd") {
+          for (let j = 1; j < nodes.length; j++) {
+            const nj = nodes[j];
+            svgElements += `
+              <line x1="${n1.cx + n1.r + 3}" y1="${n1.cy}" x2="${nj.cx - nj.r - 3}" y2="${nj.cy}" stroke="#880e4f" stroke-width="2.3" marker-end="url(#arrowStructEnd)" />
+              <text x="${(n1.cx + nj.cx) / 2}" y="${n1.cy - 10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#880e4f">β_${j}</text>
+            `;
+          }
+        } else {
+          svgElements += `
+            <line x1="${n1.cx + n1.r + 3}" y1="${n1.cy}" x2="${n2.cx - n2.r - 3}" y2="${n2.cy}" stroke="#880e4f" stroke-width="2.4" marker-end="url(#arrowStructEnd)" />
+            <text x="${(n1.cx + n2.cx) / 2}" y="${n1.cy - 12}" text-anchor="middle" font-size="11" font-weight="800" fill="#880e4f">Trayectoria β</text>
+          `;
+          for (let k = 2; k < nodes.length; k++) {
+            const nk = nodes[k];
+            svgElements += `
+              <path d="M ${nk.cx} ${nk.cy - nk.r - 22} Q ${(nk.cx + n2.cx) / 2} 46 ${n2.cx} ${n2.cy - n2.r - 22}" fill="none" stroke="#e91e63" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowStructEnd)" />
+              <text x="${(nk.cx + n2.cx) / 2}" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#880e4f">Trayectoria V${k + 1} → [vd]</text>
+            `;
+          }
+        }
+      }
+
+      wrap.innerHTML = `
+        <svg id="pls-svg" viewBox="0 0 ${width} ${height}" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgPink" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff5f9" />
+              <stop offset="100%" stop-color="#ffe4ef" />
+            </linearGradient>
+            <linearGradient id="circlePink" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f06292" />
+              <stop offset="100%" stop-color="#c2185b" />
+            </linearGradient>
+            <linearGradient id="circleDarkPink" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c2185b" />
+              <stop offset="100%" stop-color="#880e4f" />
+            </linearGradient>
+            <filter id="softShadow" x="-10%" y="-10%" width="125%" height="125%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#880e4f" flood-opacity="0.12" />
+            </filter>
+            <marker id="arrowStructEnd" markerWidth="9" markerHeight="9" refX="7.5" refY="3.2" orient="auto">
+              <polygon points="0 0, 8.5 3.2, 0 6.4" fill="#880e4f" />
+            </marker>
+            <marker id="arrowStructStart" markerWidth="9" markerHeight="9" refX="1" refY="3.2" orient="auto-start-reverse">
+              <polygon points="0 0, 8.5 3.2, 0 6.4" fill="#880e4f" />
+            </marker>
+            <marker id="arrowMini" markerWidth="6" markerHeight="6" refX="4.5" refY="2.2" orient="auto">
+              <polygon points="0 0, 6 2.2, 0 4.4" fill="#ad1457" />
+            </marker>
+          </defs>
+          ${svgElements}
+        </svg>
+      `;
+
+      notes.innerHTML = `
+        <strong>Lectura del gráfico PLS:</strong> Los círculos representan los constructos (<strong>[vi]</strong>, <strong>[m]</strong>, <strong>[vd]</strong>) conectados a sus dimensiones en rectángulos, y las flechas muestran las trayectorias o relaciones del modelo.
+      `;
+    }
+
+    function descargarSVG() {
+      const svgEl = document.getElementById("pls-svg");
+      if (!svgEl) return;
+      const serializer = new XMLSerializer();
+      const source = serializer.serializeToString(svgEl);
+      const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Grafico-PLS-Rosado.svg";
+      a.click();
+      URL.revokeObjectURL(url);
+      mostrarToast("Gráfico PLS (.svg) descargado.");
+    }
+
+    function seleccionarPropuesta(idx) {
+      appData.selectedProposalIdx = idx;
+      generarTodo();
+      mostrarToast("Propuesta de título seleccionada.");
+    }
+
+    function generarTodo() {
+      const multi = esMultivariado();
+      const exp = esExplicativo();
+      const combo = document.getElementById("combinacion").value;
+      const alcLabel = exp ? "Explicativo" : "Correlacional";
+      const comboLabel = document.getElementById("combinacion").selectedOptions[0]?.text || "";
+
+      const activas = obtenerVariablesActivas();
+      const vis = activas.filter((v) => v.rol === "vi");
+      const ms = activas.filter((v) => v.rol === "m");
+      const vds = activas.filter((v) => v.rol === "vd");
+
+      const v1 = vis[0] || activas[0] || { nombre: "", rol: "vi", dims: [] };
+      const v2 = vds[0] || activas[1] || { nombre: "", rol: "vd", dims: [] };
+      const v3 = ms[0] || activas[2] || { nombre: "", rol: "m", dims: [] };
+
+      const pobRaw = document.getElementById("poblacion").value.trim();
+      const orgRaw = document.getElementById("org").value.trim();
+      const lugar = document.getElementById("lugar").value.trim();
+      const anio = document.getElementById("anio").value.trim();
+
+      document.getElementById("tag-art-pob").textContent = `art: ${pobRaw ? detectarArticulo(pobRaw) || "—" : "—"}`;
+      document.getElementById("tag-art-org").textContent = `art: ${orgRaw ? detectarArticulo(orgRaw) || "—" : "—"}`;
+
+      const hayDatos = tieneDatosIngresados();
+      document.getElementById("sin-datos-aviso").classList.toggle("hidden", hayDatos);
+      document.getElementById("resultados-bloque").classList.toggle("hidden", !hayDatos);
+
+      actualizarContadores();
+      if (!hayDatos) return;
+
+      const v1Min = v1.nombre.trim() ? conArticulo(v1.nombre, false) : "[vi]";
+      const v1Cap = v1.nombre.trim() ? conArticulo(v1.nombre, true) : "[Vi]";
+      const deV1 = v1.nombre.trim() ? prepConSintagma("de", v1.nombre) : "de [vi]";
+
+      const v2Min = v2.nombre.trim() ? conArticulo(v2.nombre, false) : "[vd]";
+      const v3Min = v3.nombre.trim() ? conArticulo(v3.nombre, false) : "[m]";
+      const v3Cap = v3.nombre.trim() ? conArticulo(v3.nombre, true) : "[M]";
+      const deV3 = v3.nombre.trim() ? prepConSintagma("de", v3.nombre) : "de [m]";
+
+      const listaViMin = unirListaConY((vis.length ? vis : [v1]).map((v) => v.nombre.trim() ? conArticulo(v.nombre, false) : "[vi]"));
+      const listaViCap = unirListaConY((vis.length ? vis : [v1]).map((v, i) => v.nombre.trim() ? conArticulo(v.nombre, i === 0) : (i === 0 ? "[Vi]" : "[vi]")));
+      const listaVdMin = unirListaConY((vds.length ? vds : [v2]).map((v) => v.nombre.trim() ? conArticulo(v.nombre, false) : "[vd]"));
+      const listaMMin = unirListaConY((ms.length ? ms : [v3]).map((v) => v.nombre.trim() ? conArticulo(v.nombre, false) : "[m]"));
+      const listaTodasMin = unirListaConY(activas.map((v, i) => v.nombre.trim() ? conArticulo(v.nombre, false) : `[v${i + 1}]`));
+
+      const contexto = construirContexto(pobRaw, orgRaw, lugar, anio);
+
+      const dims1 = v1.dims.filter((d) => d.dim.trim().length > 0);
+      const dimsBase = dims1.length ? dims1 : [{ dim: "[dimensión]", items: [] }];
+
+      let propuestas = [];
+      if (!multi) {
+        propuestas = [
+          `Relación entre ${v1Min} y ${v2Min}${contexto}`,
+          `Influencia ${deV1} en ${v2Min}${contexto}`,
+          `Incidencia ${deV1} sobre ${v2Min}${contexto}`
+        ];
+      } else if (combo === "mediacion") {
+        propuestas = [
+          `Efecto mediador ${deV3} en la relación entre ${v1Min} y ${v2Min}${contexto}`,
+          `${v3Cap} como mediadora de la relación entre ${v1Min} y ${v2Min}${contexto}`,
+          `${v3Cap} como mediadora entre ${v1Min} y ${v2Min}${contexto}`,
+          `Rol mediador ${deV3} en la influencia ${deV1} sobre ${v2Min}${contexto}`
+        ];
+      } else if (combo === "mediacion-multiple") {
+        propuestas = [
+          `Efecto mediador de ${listaMMin} en la relación entre ${listaViMin} y ${listaVdMin}${contexto}`,
+          `${capitalizeFirst(listaMMin)} como mediadora en la influencia de ${listaViMin} sobre ${listaVdMin}${contexto}`,
+          `Modelo de mediación múltiple entre ${listaViMin}, ${listaMMin} y ${listaVdMin}${contexto}`
+        ];
+      } else if (combo === "moderacion") {
+        propuestas = [
+          `Efecto moderador ${deV3} en la relación entre ${v1Min} y ${v2Min}${contexto}`,
+          `${v3Cap} como moderadora de la influencia ${deV1} sobre ${v2Min}${contexto}`,
+          `Rol moderador ${deV3} entre ${v1Min} y ${v2Min}${contexto}`
+        ];
+      } else if (combo === "mediacion-moderada") {
+        propuestas = [
+          `Efecto de mediación moderada ${deV3} en la relación entre ${v1Min} y ${v2Min}${contexto}`,
+          `${v3Cap} como moderadora del efecto mediador entre ${v1Min} y ${v2Min}${contexto}`
+        ];
+      } else if (combo === "multiples-vi") {
+        propuestas = [
+          `Influencia conjunta de ${listaViMin} en ${v2Min}${contexto}`,
+          `Efecto de ${listaViMin} sobre ${v2Min}${contexto}`,
+          `Modelo explicativo de ${listaViMin} respecto a ${v2Min}${contexto}`
+        ];
+      } else if (combo === "multiples-vd") {
+        propuestas = [
+          `Influencia ${deV1} en ${listaVdMin}${contexto}`,
+          `Efecto de ${listaViMin} sobre ${listaVdMin}${contexto}`
+        ];
+      } else if (combo === "correlacion-bloques") {
+        propuestas = [
+          `Relaciones simultáneas entre ${listaViMin} y ${listaVdMin}${contexto}`,
+          `Correlación multivariada entre ${listaViMin} y ${listaVdMin}${contexto}`
+        ];
+      } else if (combo === "asociacion-con-dimensiones") {
+        propuestas = [
+          `Relación conjunta de ${listaViMin} y ${listaMMin} con ${listaVdMin}${contexto}`,
+          `Asociación multivariada de ${listaViMin} y ${listaMMin} con ${listaVdMin}${contexto}`
+        ];
+      } else {
+        propuestas = [
+          `Relaciones múltiples entre ${listaTodasMin}${contexto}`,
+          `Asociación conjunta entre ${listaTodasMin}${contexto}`
+        ];
+      }
+
+      if (appData.selectedProposalIdx >= propuestas.length) {
+        appData.selectedProposalIdx = 0;
+      }
+      const tituloActual = propuestas[appData.selectedProposalIdx];
+      document.getElementById("out-titulo").textContent = tituloActual;
+
+      document.getElementById("out-propuestas").innerHTML = propuestas
+        .map(
+          (p, i) => `
+          <div class="proposal-item ${i === appData.selectedProposalIdx ? "selected" : ""}">
+            <span><strong>Opción ${i + 1}:</strong> ${escapeHtml(p)}</span>
+            <button type="button" class="btn btn-secondary btn-sm no-print" onclick="seleccionarPropuesta(${i})">
+              ${i === appData.selectedProposalIdx ? "✓ Elegido" : "Usar título"}
+            </button>
+          </div>
+        `
+        )
+        .join("");
+
+      let pg = "";
+      let og = "";
+      let hg = "";
+
+      if (!multi) {
+        if (exp) {
+          pg = `¿En qué medida ${v1Min} influye en ${v2Min}${contexto}?`;
+          og = `Determinar la influencia ${deV1} en ${v2Min}${contexto}.`;
+          hg = `${v1Cap} influye significativamente en ${v2Min}${contexto}.`;
+        } else {
+          pg = `¿En qué medida se relaciona ${v1Min} con ${v2Min}${contexto}?`;
+          og = `Determinar la relación entre ${v1Min} y ${v2Min}${contexto}.`;
+          hg = `Existe una relación significativa entre ${v1Min} y ${v2Min}${contexto}.`;
+        }
+      } else if (combo === "mediacion") {
+        pg = `¿En qué medida ${v3Min} media la relación entre ${v1Min} y ${v2Min}${contexto}?`;
+        og = `Determinar el efecto mediador ${deV3} en la relación entre ${v1Min} y ${v2Min}${contexto}.`;
+        hg = `${v3Cap} media significativamente la relación entre ${v1Min} y ${v2Min}${contexto}.`;
+      } else if (combo === "mediacion-multiple") {
+        pg = `¿En qué medida ${listaMMin} median la relación entre ${listaViMin} y ${listaVdMin}${contexto}?`;
+        og = `Determinar el efecto mediador de ${listaMMin} en la relación entre ${listaViMin} y ${listaVdMin}${contexto}.`;
+        hg = `${capitalizeFirst(listaMMin)} median significativamente la relación entre ${listaViMin} y ${listaVdMin}${contexto}.`;
+      } else if (combo === "moderacion") {
+        pg = `¿En qué medida ${v3Min} modera la relación entre ${v1Min} y ${v2Min}${contexto}?`;
+        og = `Determinar el efecto moderador ${deV3} en la relación entre ${v1Min} y ${v2Min}${contexto}.`;
+        hg = `${v3Cap} modera significativamente la relación entre ${v1Min} y ${v2Min}${contexto}.`;
+      } else if (combo === "mediacion-moderada") {
+        pg = `¿En qué medida ${v3Min} modera el efecto mediador entre ${v1Min} y ${v2Min}${contexto}?`;
+        og = `Determinar el efecto de mediación moderada ${deV3} en la relación entre ${v1Min} y ${v2Min}${contexto}.`;
+        hg = `${v3Cap} modera significativamente el efecto mediador entre ${v1Min} y ${v2Min}${contexto}.`;
+      } else if (combo === "multiples-vi") {
+        pg = `¿En qué medida ${listaViMin} influyen conjuntamente en ${v2Min}${contexto}?`;
+        og = `Determinar la influencia conjunta de ${listaViMin} en ${v2Min}${contexto}.`;
+        hg = `${listaViCap} influyen significativamente en ${v2Min}${contexto}.`;
+      } else if (combo === "multiples-vd") {
+        pg = `¿En qué medida ${listaViMin} influyen en ${listaVdMin}${contexto}?`;
+        og = `Determinar la influencia de ${listaViMin} en ${listaVdMin}${contexto}.`;
+        hg = `${listaViCap} influyen significativamente en ${listaVdMin}${contexto}.`;
+      } else if (combo === "correlacion-bloques") {
+        pg = `¿En qué medida se relacionan simultáneamente ${listaViMin} con ${listaVdMin}${contexto}?`;
+        og = `Determinar las relaciones simultáneas entre ${listaViMin} y ${listaVdMin}${contexto}.`;
+        hg = `Existen relaciones significativas entre ${listaViMin} y ${listaVdMin}${contexto}.`;
+      } else if (combo === "asociacion-con-dimensiones") {
+        pg = `¿En qué medida se relacionan ${listaViMin} y ${listaMMin} con ${listaVdMin}${contexto}?`;
+        og = `Determinar la relación conjunta de ${listaViMin} y ${listaMMin} con ${listaVdMin}${contexto}.`;
+        hg = `Existe una relación significativa de ${listaViMin} y ${listaMMin} con ${listaVdMin}${contexto}.`;
+      } else {
+        pg = `¿En qué medida se relacionan ${listaTodasMin}${contexto}?`;
+        og = `Determinar las relaciones entre ${listaTodasMin}${contexto}.`;
+        hg = `Existen relaciones significativas entre ${listaTodasMin}${contexto}.`;
+      }
+
+      const pes = dimsBase.map((d, i) =>
+        exp
+          ? `PE${i + 1}: ¿En qué medida la dimensión "${escapeHtml(d.dim)}" ${escapeHtml(deV1)} influye en ${escapeHtml(v2Min)}${escapeHtml(contexto)}?`
+          : `PE${i + 1}: ¿En qué medida se relaciona la dimensión "${escapeHtml(d.dim)}" ${escapeHtml(deV1)} con ${escapeHtml(v2Min)}${escapeHtml(contexto)}?`
+      );
+
+      const oes = dimsBase.map((d, i) =>
+        exp
+          ? `OE${i + 1}: Determinar la influencia de la dimensión "${escapeHtml(d.dim)}" ${escapeHtml(deV1)} en ${escapeHtml(v2Min)}${escapeHtml(contexto)}.`
+          : `OE${i + 1}: Determinar la relación entre la dimensión "${escapeHtml(d.dim)}" ${escapeHtml(deV1)} y ${escapeHtml(v2Min)}${escapeHtml(contexto)}.`
+      );
+
+      const hes = dimsBase.map((d, i) =>
+        exp
+          ? `HE${i + 1}: La dimensión "${escapeHtml(d.dim)}" ${escapeHtml(deV1)} influye significativamente en ${escapeHtml(v2Min)}${escapeHtml(contexto)}.`
+          : `HE${i + 1}: Existe una relación significativa entre la dimensión "${escapeHtml(d.dim)}" ${escapeHtml(deV1)} y ${escapeHtml(v2Min)}${escapeHtml(contexto)}.`
+      );
+
+      document.getElementById("out-poh").innerHTML = `
+        <div class="poh-grid">
+          <div class="poh-panel">
+            <h3>Problemas (General y Específicos)</h3>
+            <ul>
+              <li><strong>PG:</strong> ${escapeHtml(pg)}</li>
+              ${pes.map((p) => `<li>${p}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="poh-panel">
+            <h3>Objetivos (General y Específicos)</h3>
+            <ul>
+              <li><strong>OG:</strong> ${escapeHtml(og)}</li>
+              ${oes.map((o) => `<li>${o}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="poh-panel">
+            <h3>Hipótesis (General y Específicas)</h3>
+            <ul>
+              <li><strong>HG:</strong> ${escapeHtml(hg)}</li>
+              ${hes.map((h) => `<li>${h}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      generarGraficoPLS(activas, combo, exp, contexto);
+
+      const cuerpoOp = activas.map((vObj) => construirFilasOperacionalizacion(vObj)).join("");
+
+      document.getElementById("out-operacionalizacion").innerHTML = `
+        <thead>
+          <tr>
+            <th>Variable</th>
+            <th>Conceptualización de la variable</th>
+            <th>Dimensión</th>
+            <th>Ítems / Indicadores</th>
+            <th>Escala</th>
+          </tr>
+        </thead>
+        <tbody>${cuerpoOp}</tbody>
+      `;
+
+      const matrizRows = dimsBase.map((d, i) => {
+        const resumenVars = activas
+          .map((vObj, vIdx) => {
+            const dimMatch = vObj.dims[i]?.dim.trim() || vObj.dims[0]?.dim.trim() || "—";
+            const rTag = (vObj.rol || `v${vIdx + 1}`).toUpperCase();
+            const nomVar = vObj.nombre.trim() ? capitalizeFirst(vObj.nombre.trim()) : "—";
+            return `<strong>[${escapeHtml(rTag)}]:</strong> ${escapeHtml(nomVar)} (${escapeHtml(dimMatch)})`;
+          })
+          .join("<br>");
+
+        const itemsText = d.items.length ? d.items.join(", ") : "—";
+
+        return `
+          <tr>
+            <td>${i === 0 ? `<strong>PG:</strong> ${escapeHtml(pg)}<br><br>` : ""}${pes[i]}</td>
+            <td>${i === 0 ? `<strong>OG:</strong> ${escapeHtml(og)}<br><br>` : ""}${oes[i]}</td>
+            <td>${i === 0 ? `<strong>HG:</strong> ${escapeHtml(hg)}<br><br>` : ""}${hes[i]}</td>
+            <td>
+              ${resumenVars}<br>
+              <span class="muted">Ítems V1: ${escapeHtml(itemsText)}</span>
+            </td>
+            <td>
+              <strong>Alcance:</strong> ${escapeHtml(alcLabel)}<br>
+              <strong>Enfoque:</strong> ${multi ? `Multivariado (${activas.length} vars)` : "Bivariado (2 vars)"}<br>
+              <strong>Relación:</strong> ${escapeHtml(comboLabel)}<br>
+              <strong>Población:</strong> ${escapeHtml(pobRaw ? capitalizeFirst(pobRaw) : "—")}<br>
+              <strong>Lugar / Año:</strong> ${escapeHtml(lugar || "—")}, ${escapeHtml(anio || "—")}
+            </td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("out-matriz").innerHTML = `
+        <thead>
+          <tr>
+            <th>Problemas</th>
+            <th>Objetivos</th>
+            <th>Hipótesis</th>
+            <th>Variables, Dimensiones e Ítems</th>
+            <th>Alcance, Relación y Muestra</th>
+          </tr>
+        </thead>
+        <tbody>${matrizRows.join("")}</tbody>
+      `;
+
+      const refs = obtenerReferenciasUnicas();
+      document.getElementById("out-refs").innerHTML = refs.length
+        ? `<ol class="ref-list">${refs.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ol>`
+        : `<p class="muted">Aún no se han ingresado referencias bibliográficas.</p>`;
+    }
+
+    function copiarTextoElemento(id, mensaje) {
+      if (!tieneDatosIngresados()) {
+        mostrarToast("Ingresa datos primero.");
+        return;
+      }
+      const texto = document.getElementById(id).innerText.trim();
+      navigator.clipboard.writeText(texto).then(() => mostrarToast(mensaje));
+    }
+
+    function copiarResumen() {
+      if (!tieneDatosIngresados()) {
+        mostrarToast("Ingresa datos primero para copiar el resumen.");
+        return;
+      }
+      const titulo = document.getElementById("out-titulo").textContent.trim();
+      const poh = document.getElementById("out-poh").innerText.trim();
+      const refs = document.getElementById("out-refs").innerText.trim();
+      navigator.clipboard
+        .writeText(`TÍTULO:\n${titulo}\n\n${poh}\n\nREFERENCIAS:\n${refs}`)
+        .then(() => {
+          mostrarToast("Título, POH y referencias copiados.");
+        });
+    }
+
+    function exportarWord() {
+      if (!tieneDatosIngresados()) {
+        mostrarToast("Ingresa datos primero para exportar a Word.");
+        return;
+      }
+      const titulo = document.getElementById("out-titulo").innerHTML;
+      const poh = document.getElementById("out-poh").innerHTML;
+      const plsNotes = document.getElementById("pls-notes").innerHTML;
+      const op = document.getElementById("out-operacionalizacion").outerHTML;
+      const matriz = document.getElementById("out-matriz").outerHTML;
+      const refs = document.getElementById("out-refs").innerHTML;
+
+      const htmlDoc = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>Tituladora - POH - Tablas Claves</title>
+          <style>
+            body { font-family: Calibri, Arial, sans-serif; color: #222; }
+            h2 { color: #880e4f; margin-top: 18px; }
+            table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+            th, td { border: 1px solid #d49bb2; padding: 8px; vertical-align: top; }
+            th { background: #fce4ec; color: #880e4f; }
+          </style>
+        </head>
+        <body>
+          <h2>Título propuesto</h2>
+          <div>${titulo}</div>
+          <h2>POH</h2>
+          <div>${poh}</div>
+          <h2>Gráfico PLS (lectura)</h2>
+          <div>${plsNotes}</div>
+          <h2>Tabla de operacionalización de variables</h2>
+          ${op}
+          <h2>Matriz de consistencia</h2>
+          ${matriz}
+          <h2>Referencias</h2>
+          <div>${refs}</div>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(["\ufeff", htmlDoc], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Tituladora-POH-TablasClaves.doc";
+      a.click();
+      URL.revokeObjectURL(url);
+      mostrarToast("Archivo Word (.doc) descargado.");
+    }
+
+    poblarCombos("relacion-directa");
+    renderTodoEditor();
+  </script>
+</body>
+</html>
